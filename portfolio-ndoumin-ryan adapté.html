@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ndoumin Bekima Manuel Ryan — Développeur freelance & trader amateur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a0f1a;
+  --ink-2:#0f1524;
+  --panel:#121a2b;
+  --panel-2:#161f33;
+  --line:#232e46;
+  --line-soft:#1a2438;
+  --text:#e7ebf3;
+  --text-dim:#8f9bb8;
+  --text-faint:#5c6a8a;
+  --amber:#e8a33d;
+  --amber-soft:#c8862a;
+  --gain:#33d692;
+  --loss:#ef5b5b;
+  --display:'Space Grotesk',sans-serif;
+  --body:'Manrope',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ink);
+  color:var(--text);
+  font-family:var(--body);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+::selection{background:var(--amber);color:#0a0f1a;}
+a{color:inherit;}
+img{max-width:100%;display:block;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+section{position:relative;}
+
+/* ================= NAV ================= */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(10,15,26,.82);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1080px;margin:0 auto;}
+.nav-mark{font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:1px;color:var(--amber);}
+.nav-mark span{color:var(--text-dim);}
+.nav-links{display:flex;gap:28px;font-family:var(--mono);font-size:12.5px;color:var(--text-dim);}
+.nav-links a{text-decoration:none;transition:color .15s;}
+.nav-links a:hover{color:var(--amber);}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.nav-cta{
+  font-family:var(--mono);font-size:12px;font-weight:700;color:#0a0f1a;background:var(--gain);
+  padding:8px 16px;border-radius:20px;text-decoration:none;white-space:nowrap;
+}
+.nav-burger{
+  display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;
+  width:42px;height:42px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;flex-shrink:0;
+}
+.nav-burger span{width:18px;height:2px;background:var(--text-dim);border-radius:2px;transition:transform .2s,opacity .2s;}
+.nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.nav-burger.open span:nth-child(2){opacity:0;}
+.nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.nav-mobile-panel{
+  display:none;flex-direction:column;background:var(--ink-2);border-top:1px solid var(--line-soft);
+  padding:8px 28px 18px;
+}
+.nav-mobile-panel.open{display:flex;}
+.nav-mobile-panel a{
+  font-family:var(--mono);font-size:14px;color:var(--text-dim);text-decoration:none;
+  padding:14px 4px;border-bottom:1px solid var(--line-soft);
+}
+.nav-mobile-panel a:last-child{border-bottom:none;}
+@media(max-width:760px){
+  .nav-links{display:none;}
+  .nav-burger{display:flex;}
+  .nav-cta{padding:10px 14px;font-size:11.5px;}
+}
+
+/* ================= HERO ================= */
+.hero{padding:90px 0 60px;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;z-index:0;opacity:.5;pointer-events:none;}
+.hero-inner{position:relative;z-index:1;}
+.eyebrow{
+  font-family:var(--mono);font-size:12.5px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gain);margin-bottom:22px;display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--gain);box-shadow:0 0 0 4px rgba(51,214,146,.15);}
+.hero h1{
+  font-family:var(--display);font-weight:800;font-size:clamp(38px,7vw,74px);line-height:1.02;letter-spacing:-1.5px;
+  color:#fff;max-width:900px;
+}
+.hero h1 .accent{color:var(--amber);}
+.hero .role{
+  font-family:var(--display);font-size:clamp(16px,2.4vw,22px);color:var(--text-dim);margin-top:22px;max-width:640px;font-weight:500;
+}
+.hero .role b{color:var(--text);font-weight:700;}
+.hero-actions{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap;}
+.btn{
+  font-family:var(--mono);font-size:13px;font-weight:700;padding:13px 24px;border-radius:8px;
+  text-decoration:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:1px solid transparent;
+  transition:transform .15s,border-color .15s;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn-primary{background:var(--gain);color:#062018;}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--text);}
+.btn-ghost:hover{border-color:var(--amber);color:var(--amber);}
+
+/* Ticker */
+.ticker-wrap{
+  border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+  background:var(--panel);overflow:hidden;margin-top:56px;position:relative;
+}
+.ticker-track{display:flex;gap:0;width:max-content;animation:scroll 26s linear infinite;}
+.ticker-item{
+  font-family:var(--mono);font-size:13px;color:var(--text-dim);padding:14px 30px;
+  border-right:1px solid var(--line-soft);white-space:nowrap;display:flex;align-items:center;gap:10px;
+}
+.ticker-item b{color:var(--amber);}
+.ticker-item.up{color:var(--gain);}
+.ticker-item.up b{color:var(--gain);}
+@keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@media (prefers-reduced-motion: reduce){.ticker-track{animation:none;}}
+
+/* ================= SECTION HEADERS ================= */
+.sec-head{margin-bottom:44px;}
+.sec-num{font-family:var(--mono);font-size:12.5px;color:var(--amber);letter-spacing:2px;margin-bottom:10px;}
+.sec-title{font-family:var(--display);font-size:clamp(26px,4vw,38px);font-weight:700;color:#fff;letter-spacing:-.5px;}
+.sec-sub{color:var(--text-dim);margin-top:12px;max-width:600px;font-size:15.5px;}
+
+/* ================= ABOUT ================= */
+.about{padding:90px 0;border-top:1px solid var(--line-soft);}
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:start;}
+.about p{color:var(--text-dim);font-size:16px;margin-bottom:16px;}
+.about p b{color:var(--text);}
+.stat-list{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line);}
+.stat-row:last-child{border-bottom:none;}
+.stat-row .label{font-family:var(--mono);font-size:12.5px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.5px;}
+.stat-row .value{font-family:var(--display);font-weight:700;color:var(--text);font-size:15px;text-align:right;}
+@media(max-width:800px){.about-grid{grid-template-columns:1fr;}}
+
+/* ================= SKILLS ================= */
+.skills{padding:90px 0;border-top:1px solid var(--line-soft);background:var(--ink-2);}
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.skill-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px 22px;
+  transition:border-color .15s,transform .15s;
+}
+.skill-card:hover{border-color:var(--amber);transform:translateY(-3px);}
+.skill-tag{font-family:var(--mono);font-size:13px;color:var(--amber);font-weight:700;margin-bottom:14px;display:block;}
+.skill-card h4{font-family:var(--display);font-size:19px;color:#fff;margin-bottom:8px;}
+.skill-card p{color:var(--text-dim);font-size:13.5px;line-height:1.55;}
+.skill-bar{height:4px;background:var(--line);border-radius:3px;margin-top:16px;overflow:hidden;}
+.skill-bar div{height:100%;background:var(--gain);}
+@media(max-width:900px){.skill-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:520px){.skill-grid{grid-template-columns:1fr;}}
+
+/* ================= PROJETS ================= */
+.projects{padding:90px 0;border-top:1px solid var(--line-soft);}
+.project-card{
+  background:linear-gradient(160deg,var(--panel),var(--panel-2));border:1px solid var(--line);border-radius:16px;
+  padding:40px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;
+}
+.project-tag{
+  display:inline-block;font-family:var(--mono);font-size:11.5px;color:var(--gain);border:1px solid var(--gain);
+  border-radius:20px;padding:5px 14px;margin-bottom:18px;letter-spacing:.5px;
+}
+.project-card h3{font-family:var(--display);font-size:26px;color:#fff;margin-bottom:14px;line-height:1.2;}
+.project-card p{color:var(--text-dim);font-size:15px;margin-bottom:14px;}
+.project-feats{list-style:none;margin-top:20px;}
+.project-feats li{
+  display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14px;color:var(--text-dim);
+}
+.project-feats li:first-child{border-top:none;}
+.project-feats li b{color:var(--text);font-weight:600;min-width:150px;flex-shrink:0;font-family:var(--mono);font-size:12px;color:var(--amber);text-transform:uppercase;letter-spacing:.5px;}
+.project-visual{
+  border:1px solid var(--line);border-radius:12px;background:var(--ink-2);padding:20px;
+  display:flex;flex-direction:column;justify-content:center;gap:10px;
+}
+.pv-row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--text-faint);padding-bottom:8px;border-bottom:1px dashed var(--line);}
+.pv-row span:last-child{color:var(--gain);}
+@media(max-width:800px){.project-card{grid-template-columns:1fr;}}
+
+/* ================= TRADING NOTE ================= */
+.trading{padding:70px 0;border-top:1px solid var(--line-soft);background:var(--ink-2);}
+.trading-inner{
+  display:flex;gap:34px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;
+  padding:32px;background:var(--panel);
+}
+.trading-icon{
+  width:56px;height:56px;border-radius:50%;background:rgba(51,214,146,.12);border:1px solid var(--gain);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:24px;
+}
+.trading h4{font-family:var(--display);font-size:19px;color:#fff;margin-bottom:8px;}
+.trading p{color:var(--text-dim);font-size:14.5px;max-width:640px;}
+
+/* ================= CONTACT ================= */
+.contact{padding:100px 0;border-top:1px solid var(--line-soft);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;}
+.contact-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:34px;
+}
+.contact-card h3{font-family:var(--display);font-size:20px;color:#fff;margin-bottom:10px;}
+.contact-card p{color:var(--text-dim);font-size:14.5px;margin-bottom:22px;}
+.whatsapp-btn{
+  display:flex;align-items:center;gap:14px;background:#1e2f28;border:1px solid var(--gain);border-radius:10px;
+  padding:16px 20px;text-decoration:none;color:var(--text);transition:background .15s;
+}
+.whatsapp-btn:hover{background:#213b30;}
+.whatsapp-btn .wic{
+  width:38px;height:38px;border-radius:50%;background:var(--gain);display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;color:#062018;
+}
+.whatsapp-btn .num{font-family:var(--mono);font-size:16px;font-weight:700;color:var(--gain);}
+.whatsapp-btn small{display:block;color:var(--text-faint);font-size:11.5px;margin-top:2px;}
+
+.form-field{margin-bottom:16px;}
+.form-field label{display:block;font-family:var(--mono);font-size:11.5px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px;}
+.form-field input,.form-field textarea{
+  width:100%;background:var(--ink-2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+  color:var(--text);font-family:var(--body);font-size:14.5px;resize:vertical;
+}
+.form-field input:focus,.form-field textarea:focus{outline:none;border-color:var(--amber);}
+.form-note{font-size:12px;color:var(--text-faint);margin-top:6px;line-height:1.5;}
+
+/* ================= FOOTER ================= */
+footer{border-top:1px solid var(--line-soft);padding:34px 0;}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+footer .fname{font-family:var(--mono);font-size:12.5px;color:var(--text-faint);}
+footer .fyear{font-family:var(--mono);font-size:12px;color:var(--text-faint);}
+
+/* ================= EDIT MODE ================= */
+[contenteditable="true"]{outline:1px dashed var(--amber);border-radius:4px;background:rgba(232,163,61,.06);}
+[contenteditable="true"]:focus{outline:2px solid var(--amber);}
+.admin-btn{
+  position:fixed;bottom:22px;right:22px;z-index:200;
+  background:var(--panel);border:1px solid var(--line);color:var(--text-dim);
+  font-family:var(--mono);font-size:12px;padding:11px 16px;border-radius:30px;cursor:pointer;
+  display:flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(0,0,0,.35);
+}
+.admin-btn:hover{border-color:var(--amber);color:var(--amber);}
+.admin-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:200;background:var(--panel);border-top:1px solid var(--amber);
+  padding:14px 22px;display:none;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap;
+  box-shadow:0 -6px 20px rgba(0,0,0,.4);
+}
+.admin-bar.show{display:flex;}
+.admin-bar span{font-family:var(--mono);font-size:12.5px;color:var(--amber);}
+.admin-bar button{
+  font-family:var(--mono);font-size:12px;font-weight:700;padding:9px 16px;border-radius:6px;cursor:pointer;border:1px solid var(--line);background:var(--ink-2);color:var(--text);
+}
+.admin-bar button.save{background:var(--gain);color:#062018;border-color:var(--gain);}
+.admin-bar button.pass{background:transparent;color:var(--text-dim);}
+
+@media(max-width:800px){
+  .contact-grid,.about-grid{grid-template-columns:1fr;}
+  .project-card{padding:26px;}
+}
+
+/* ======================================================
+   RESPONSIVE ÉTENDU — téléphone / tablette / PC / TV
+   ====================================================== */
+
+/* Très petits téléphones */
+@media(max-width:400px){
+  .wrap{padding:0 18px;}
+  .hero{padding:64px 0 40px;}
+  .hero-actions{flex-direction:column;}
+  .hero-actions .btn{width:100%;justify-content:center;}
+  .ticker-item{padding:12px 18px;font-size:12px;}
+  .skill-card{padding:20px 18px;}
+  .project-card{padding:20px;}
+  .admin-btn{right:14px;bottom:14px;font-size:11px;padding:9px 13px;}
+  .admin-bar{padding:12px 14px;gap:8px;}
+  .admin-bar button{padding:8px 12px;font-size:11px;}
+}
+
+/* Téléphones en mode paysage (bas et large) */
+@media(max-height:480px) and (orientation:landscape){
+  .hero{padding:36px 0 24px;}
+  .ticker-wrap{margin-top:28px;}
+}
+
+/* Tablettes portrait */
+@media(min-width:761px) and (max-width:1000px){
+  .nav-links{gap:18px;font-size:11.5px;}
+}
+
+/* Grands écrans / TV connectées (≥ 1600px) */
+@media(min-width:1600px){
+  body{font-size:17px;}
+  .wrap{max-width:1320px;}
+  .nav-inner{max-width:1320px;padding:20px 40px;}
+  .nav-mark{font-size:16px;}
+  .nav-links{font-size:14.5px;gap:36px;}
+  .nav-cta{font-size:14px;padding:11px 22px;}
+  .hero{padding:120px 0 80px;}
+  .hero h1{font-size:96px;}
+  .hero .role{font-size:25px;}
+  .btn{font-size:15px;padding:16px 30px;}
+  .ticker-item{font-size:15px;padding:18px 36px;}
+  .sec-title{font-size:46px;}
+  .sec-sub{font-size:18px;}
+  .about p{font-size:18px;}
+  .stat-row{padding:22px 26px;}
+  .stat-row .label,.stat-row .value{font-size:15px;}
+  .skill-card h4{font-size:22px;}
+  .skill-card p{font-size:15.5px;}
+  .project-card{padding:56px;}
+  .project-card h3{font-size:32px;}
+  .project-card p{font-size:17px;}
+  .project-feats li{font-size:16px;}
+  .trading h4{font-size:22px;}
+  .trading p{font-size:16.5px;}
+  .contact-card{padding:44px;}
+  .form-field input,.form-field textarea{font-size:16px;padding:14px 16px;}
+}
+
+/* Très grands écrans / TV 4K (≥ 2400px) */
+@media(min-width:2400px){
+  body{font-size:20px;}
+  .wrap{max-width:1600px;}
+  .nav-inner{max-width:1600px;}
+  .hero h1{font-size:120px;}
+  .hero .role{font-size:29px;}
+  .sec-title{font-size:56px;}
+}
+
+/* Confort tactile : appareils à pointeur imprécis (tactile) */
+@media (pointer:coarse){
+  .nav-links a, .nav-mobile-panel a{padding-top:16px;padding-bottom:16px;}
+  .btn, .nav-cta, .whatsapp-btn, .admin-btn, .admin-bar button{min-height:44px;}
+  .skill-card:hover, .week-card:hover{transform:none;}
+}
+
+/* Respect des préférences de réduction de mouvement (déjà en partie géré) */
+@media (prefers-reduced-motion: reduce){
+  .skill-card, .btn{transition:none;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-mark">NDOUMIN<span>.dev</span></div>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">À propos</a>
+      <a href="#skills">Compétences</a>
+      <a href="#projets">Travaux</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <a class="nav-cta" href="https://wa.me/237694913386" target="_blank" rel="noopener">WhatsApp ↗</a>
+      <button class="nav-burger" id="navBurger" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-mobile-panel" id="navMobilePanel">
+    <a href="#about">À propos</a>
+    <a href="#skills">Compétences</a>
+    <a href="#projets">Travaux</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <svg class="hero-bg" viewBox="0 0 1080 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <g stroke="#232e46" stroke-width="1">
+      <line x1="0" y1="60" x2="1080" y2="60"/><line x1="0" y1="140" x2="1080" y2="140"/>
+      <line x1="0" y1="220" x2="1080" y2="220"/><line x1="0" y1="300" x2="1080" y2="300"/><line x1="0" y1="380" x2="1080" y2="380"/>
+    </g>
+    <g>
+      <rect x="760" y="120" width="10" height="60" fill="#33d692" opacity="0.55"/><line x1="765" y1="100" x2="765" y2="200" stroke="#33d692" opacity="0.55"/>
+      <rect x="790" y="90" width="10" height="80" fill="#33d692" opacity="0.55"/><line x1="795" y1="70" x2="795" y2="190" stroke="#33d692" opacity="0.55"/>
+      <rect x="820" y="150" width="10" height="40" fill="#ef5b5b" opacity="0.5"/><line x1="825" y1="130" x2="825" y2="205" stroke="#ef5b5b" opacity="0.5"/>
+      <rect x="850" y="100" width="10" height="70" fill="#33d692" opacity="0.55"/><line x1="855" y1="80" x2="855" y2="190" stroke="#33d692" opacity="0.55"/>
+      <rect x="880" y="130" width="10" height="55" fill="#33d692" opacity="0.55"/><line x1="885" y1="115" x2="885" y2="200" stroke="#33d692" opacity="0.55"/>
+      <rect x="910" y="80" width="10" height="90" fill="#ef5b5b" opacity="0.5"/><line x1="915" y1="60" x2="915" y2="185" stroke="#ef5b5b" opacity="0.5"/>
+      <rect x="940" y="110" width="10" height="65" fill="#33d692" opacity="0.55"/><line x1="945" y1="90" x2="945" y2="190" stroke="#33d692" opacity="0.55"/>
+    </g>
+    <text x="60" y="90" font-family="JetBrains Mono" font-size="15" fill="#232e46">&lt;html&gt;</text>
+    <text x="60" y="250" font-family="JetBrains Mono" font-size="15" fill="#232e46">function build() {'{'}</text>
+    <text x="60" y="330" font-family="JetBrains Mono" font-size="15" fill="#232e46">return 0;</text>
+  </svg>
+  <div class="wrap hero-inner">
+    <div class="eyebrow">Disponible pour vos projets</div>
+    <h1 class="editable" id="edit-name" contenteditable="false">NDOUMIN BEKIMA<br><span class="accent">MANUEL RYAN</span></h1>
+    <p class="role editable" id="edit-role" contenteditable="false">Développeur freelance — <b>HTML · CSS · JavaScript · C</b> — et trader amateur passionné par les marchés financiers.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#contact">Demander mon CV</a>
+      <a class="btn btn-ghost" href="https://wa.me/237694913386" target="_blank" rel="noopener">💬 Discuter sur WhatsApp</a>
+    </div>
+  </div>
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <div class="ticker-item"><b>&lt;/HTML&gt;</b> structure</div>
+      <div class="ticker-item"><b>CSS</b> mise en page</div>
+      <div class="ticker-item up"><b>JS</b> interactivité</div>
+      <div class="ticker-item"><b>C</b> logique bas niveau</div>
+      <div class="ticker-item up">Sites web sur-mesure</div>
+      <div class="ticker-item">Bases de données</div>
+      <div class="ticker-item up">Trading — analyse de marché</div>
+      <div class="ticker-item"><b>&lt;/HTML&gt;</b> structure</div>
+      <div class="ticker-item"><b>CSS</b> mise en page</div>
+      <div class="ticker-item up"><b>JS</b> interactivité</div>
+      <div class="ticker-item"><b>C</b> logique bas niveau</div>
+      <div class="ticker-item up">Sites web sur-mesure</div>
+      <div class="ticker-item">Bases de données</div>
+      <div class="ticker-item up">Trading — analyse de marché</div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <div class="sec-num">— À propos</div>
+        <div class="sec-title" style="margin-bottom:22px;">Un développeur qui code avec la même rigueur qu'il lit un marché.</div>
+        <p class="editable" id="edit-about-1" contenteditable="false">Je suis <b>Ndoumin Bekima Manuel Ryan</b>, développeur freelance basé au Cameroun. Je conçois des sites web et des outils sur-mesure, du premier croquis jusqu'à la mise en ligne, en gardant toujours le même objectif : un résultat clair, fonctionnel et facile à faire évoluer.</p>
+        <p class="editable" id="edit-about-2" contenteditable="false">En dehors du développement, je m'intéresse activement au trading : lire des graphiques, comprendre la logique des marchés et gérer le risque m'aide aussi à structurer ma façon de résoudre des problèmes techniques.</p>
+        <p class="editable" id="edit-about-3" contenteditable="false">Je travaille en freelance et j'accompagne aussi bien des particuliers que des institutions dans la création de leur présence numérique.</p>
+      </div>
+      <div class="stat-list">
+        <div class="stat-row"><span class="label">Statut</span><span class="value editable" id="edit-stat-1" contenteditable="false">Développeur freelance</span></div>
+        <div class="stat-row"><span class="label">Langages</span><span class="value">HTML · CSS · JS · C</span></div>
+        <div class="stat-row"><span class="label">Localisation</span><span class="value editable" id="edit-stat-2" contenteditable="false">Cameroun</span></div>
+        <div class="stat-row"><span class="label">WhatsApp</span><span class="value editable" id="edit-stat-3" contenteditable="false">+237 694 913 386</span></div>
+        <div class="stat-row"><span class="label">Email</span><span class="value editable" id="edit-stat-4" contenteditable="false">ndouminbekimamanuelryan@gmail.com</span></div>
+        <div class="stat-row"><span class="label">Passion</span><span class="value">Trading amateur</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">— Compétences</div>
+      <div class="sec-title">Les langages que je manie au quotidien</div>
+      <p class="sec-sub">Quatre langages, une même exigence : un code propre, lisible, et qui fait exactement ce qu'il doit faire.</p>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <span class="skill-tag">&lt;HTML/&gt;</span>
+        <h4>HTML</h4>
+        <p class="editable" id="edit-skill-html" contenteditable="false">Structuration sémantique de pages web, formulaires, accessibilité de base.</p>
+        <div class="skill-bar"><div style="width:92%;"></div></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-tag">CSS</span>
+        <h4>CSS</h4>
+        <p class="editable" id="edit-skill-css" contenteditable="false">Mise en page responsive avec Flexbox et Grid, animations, design adapté mobile et desktop.</p>
+        <div class="skill-bar"><div style="width:90%;"></div></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-tag">JS</span>
+        <h4>JavaScript</h4>
+        <p class="editable" id="edit-skill-js" contenteditable="false">Interactivité, manipulation du DOM, communication avec des API et des bases de données.</p>
+        <div class="skill-bar"><div style="width:88%;"></div></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-tag">C</span>
+        <h4>C</h4>
+        <p class="editable" id="edit-skill-c" contenteditable="false">Logique algorithmique, gestion mémoire, compilation — les fondations bas niveau de la programmation.</p>
+        <div class="skill-bar"><div style="width:78%;"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">— Travaux</div>
+      <div class="sec-title">Un projet représentatif de ma manière de travailler</div>
+      <p class="sec-sub">De l'idée à la mise en ligne, en passant par la structuration des données.</p>
+    </div>
+    <div class="project-card">
+      <div>
+        <span class="project-tag">Site institutionnel</span>
+        <h3 class="editable" id="edit-proj-title" contenteditable="false">Site web officiel du Lycée Bilingue de Tigaza</h3>
+        <p class="editable" id="edit-proj-desc" contenteditable="false">Conception et développement complet du site officiel de l'établissement : présentation de l'école, actualités, informations pratiques et point de contact pour les parents et élèves.</p>
+        <ul class="project-feats">
+          <li><b>Frontend</b> Pages HTML/CSS/JavaScript, navigation claire, adaptation mobile et ordinateur.</li>
+          <li><b>Base de données</b> Base de données dédiée créée en accompagnement du site, pour centraliser et faciliter la gestion des contenus et des informations de l'établissement.</li>
+          <li><b>Gestion</b> Mise à jour des informations facilitée pour les responsables de l'établissement, sans dépendre systématiquement d'un développeur.</li>
+          <li><b>Rôle</b> Développement, structuration des données et mise en ligne assurés en autonomie.</li>
+        </ul>
+      </div>
+      <div class="project-visual">
+        <div class="pv-row"><span>Statut</span><span>En ligne</span></div>
+        <div class="pv-row"><span>Type</span><span>Site institutionnel</span></div>
+        <div class="pv-row"><span>Stack</span><span>HTML / CSS / JS / BDD</span></div>
+        <div class="pv-row"><span>Rôle</span><span>Développeur unique</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trading">
+  <div class="wrap">
+    <div class="trading-inner">
+      <div class="trading-icon">📈</div>
+      <div>
+        <h4>Trading — une passion en parallèle</h4>
+        <p class="editable" id="edit-trading" contenteditable="false">En dehors de mes projets de développement, je pratique le trading en amateur : analyse technique, lecture de graphiques et gestion du risque. Une discipline qui nourrit aussi ma rigueur en programmation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">— Contact</div>
+      <div class="sec-title">Discutons de votre projet</div>
+      <p class="sec-sub">Le plus rapide : WhatsApp. Pour recevoir mon CV complet, utilisez le formulaire — je réponds directement par email.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Contact direct</h3>
+        <p>Disponible pour discuter de vos besoins en développement web ou d'une simple question.</p>
+        <a class="whatsapp-btn" href="https://wa.me/237694913386" target="_blank" rel="noopener">
+          <span class="wic">💬</span>
+          <span><span class="num">+237 694 913 386</span><small>Ouvrir la conversation WhatsApp</small></span>
+        </a>
+      </div>
+      <div class="contact-card">
+        <h3>Demander mon CV</h3>
+        <p>Remplissez ce court formulaire : votre messagerie s'ouvrira avec un message pré-rempli à destination de ma boîte mail. Je vous répondrai directement avec mon CV complet.</p>
+        <form id="cvForm">
+          <div class="form-field">
+            <label for="fName">Votre nom</label>
+            <input type="text" id="fName" required placeholder="Nom et prénom">
+          </div>
+          <div class="form-field">
+            <label for="fEmail">Votre email</label>
+            <input type="email" id="fEmail" required placeholder="vous@exemple.com">
+          </div>
+          <div class="form-field">
+            <label for="fMsg">Message (facultatif)</label>
+            <textarea id="fMsg" rows="3" placeholder="Précisez votre besoin ou le contexte de la demande…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Envoyer la demande par email</button>
+          <p class="form-note">Ouvre votre messagerie par défaut avec un message adressé à ndouminbekimamanuelryan@gmail.com.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span class="fname">Ndoumin Bekima Manuel Ryan — Développeur freelance & trader amateur</span>
+    <span class="fyear">© <span id="yearNow"></span></span>
+  </div>
+</footer>
+
+<button class="admin-btn" id="adminToggle">🔒 Modifier les informations</button>
+<div class="admin-bar" id="adminBar">
+  <span>Mode édition actif</span>
+  <button class="save" id="saveBtn">Enregistrer</button>
+  <button id="cancelBtn">Annuler</button>
+  <button class="pass" id="changePassBtn">Changer le mot de passe</button>
+  <button id="lockBtn">Verrouiller</button>
+</div>
+
+<script>
+document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+/* ---------------- Menu mobile (burger) ---------------- */
+const navBurger = document.getElementById('navBurger');
+const navMobilePanel = document.getElementById('navMobilePanel');
+navBurger.addEventListener('click', function(){
+  const isOpen = navMobilePanel.classList.toggle('open');
+  navBurger.classList.toggle('open', isOpen);
+  navBurger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+});
+navMobilePanel.querySelectorAll('a').forEach(a=>{
+  a.addEventListener('click', ()=>{
+    navMobilePanel.classList.remove('open');
+    navBurger.classList.remove('open');
+    navBurger.setAttribute('aria-expanded','false');
+  });
+});
+
+/* ---------------- Formulaire CV -> email ---------------- */
+document.getElementById('cvForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const nom = document.getElementById('fName').value.trim();
+  const email = document.getElementById('fEmail').value.trim();
+  const msg = document.getElementById('fMsg').value.trim();
+  const dest = 'ndouminbekimamanuelryan@gmail.com';
+  const sujet = encodeURIComponent('Demande de CV — ' + nom);
+  const corps = encodeURIComponent(
+    'Bonjour Ryan,\n\n' +
+    'Je souhaite recevoir votre CV complet.\n\n' +
+    'Nom : ' + nom + '\n' +
+    'Email de retour : ' + email + '\n' +
+    (msg ? ('Message : ' + msg + '\n') : '') +
+    '\nMerci d\'avance.'
+  );
+  window.location.href = 'mailto:' + dest + '?subject=' + sujet + '&body=' + corps;
+});
+
+/* ---------------- Mode édition (réservé au propriétaire) ---------------- */
+const EDITABLE_IDS = ['edit-name','edit-role','edit-about-1','edit-about-2','edit-about-3',
+  'edit-stat-1','edit-stat-2','edit-stat-3','edit-stat-4',
+  'edit-skill-html','edit-skill-css','edit-skill-js','edit-skill-c',
+  'edit-proj-title','edit-proj-desc','edit-trading'];
+
+const PASS_KEY = 'ndoumin_portfolio_admin_pass';
+const CONTENT_KEY = 'ndoumin_portfolio_content';
+let editing = false;
+let snapshot = {};
+
+function safeGet(key){ try{ return localStorage.getItem(key); }catch(e){ return null; } }
+function safeSet(key,val){ try{ localStorage.setItem(key,val); return true; }catch(e){ return false; } }
+
+function loadSavedContent(){
+  const raw = safeGet(CONTENT_KEY);
+  if(!raw) return;
+  try{
+    const data = JSON.parse(raw);
+    EDITABLE_IDS.forEach(id=>{
+      if(data[id] !== undefined){
+        const el = document.getElementById(id);
+        if(el) el.innerHTML = data[id];
+      }
+    });
+  }catch(e){ console.warn('Contenu sauvegardé illisible.'); }
+}
+
+function setEditable(state){
+  EDITABLE_IDS.forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.setAttribute('contenteditable', state ? 'true' : 'false');
+  });
+}
+
+function takeSnapshot(){
+  snapshot = {};
+  EDITABLE_IDS.forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) snapshot[id] = el.innerHTML;
+  });
+}
+
+function restoreSnapshot(){
+  EDITABLE_IDS.forEach(id=>{
+    const el = document.getElementById(id);
+    if(el && snapshot[id] !== undefined) el.innerHTML = snapshot[id];
+  });
+}
+
+function askPassword(promptLabel){
+  return window.prompt(promptLabel);
+}
+
+document.getElementById('adminToggle').addEventListener('click', function(){
+  if(editing) return;
+  const savedPass = safeGet(PASS_KEY);
+  if(!savedPass){
+    const p1 = askPassword('Première utilisation : choisissez un mot de passe pour protéger la modification de ce site.');
+    if(!p1) return;
+    const p2 = askPassword('Confirmez le mot de passe.');
+    if(p1 !== p2){ alert('Les deux mots de passe ne correspondent pas. Réessaie.'); return; }
+    safeSet(PASS_KEY, p1);
+    unlockEditing();
+    return;
+  }
+  const attempt = askPassword('Mot de passe pour modifier les informations :');
+  if(attempt === null) return;
+  if(attempt === savedPass){ unlockEditing(); }
+  else{ alert('Mot de passe incorrect.'); }
+});
+
+function unlockEditing(){
+  editing = true;
+  takeSnapshot();
+  setEditable(true);
+  document.getElementById('adminBar').classList.add('show');
+  document.getElementById('adminToggle').style.display = 'none';
+}
+
+function lockEditing(){
+  editing = false;
+  setEditable(false);
+  document.getElementById('adminBar').classList.remove('show');
+  document.getElementById('adminToggle').style.display = 'flex';
+}
+
+document.getElementById('saveBtn').addEventListener('click', function(){
+  const data = {};
+  EDITABLE_IDS.forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) data[id] = el.innerHTML;
+  });
+  const ok = safeSet(CONTENT_KEY, JSON.stringify(data));
+  if(ok){ alert('Informations enregistrées sur cet appareil/navigateur.'); }
+  else{ alert('La sauvegarde a échoué sur ce navigateur. Copie ton texte ailleurs par précaution.'); }
+  lockEditing();
+});
+
+document.getElementById('cancelBtn').addEventListener('click', function(){
+  restoreSnapshot();
+  lockEditing();
+});
+
+document.getElementById('lockBtn').addEventListener('click', function(){
+  restoreSnapshot();
+  lockEditing();
+});
+
+document.getElementById('changePassBtn').addEventListener('click', function(){
+  const current = safeGet(PASS_KEY);
+  const attempt = askPassword('Mot de passe actuel :');
+  if(attempt !== current){ alert('Mot de passe actuel incorrect.'); return; }
+  const p1 = askPassword('Nouveau mot de passe :');
+  if(!p1) return;
+  const p2 = askPassword('Confirme le nouveau mot de passe :');
+  if(p1 !== p2){ alert('Les deux mots de passe ne correspondent pas.'); return; }
+  safeSet(PASS_KEY, p1);
+  alert('Mot de passe mis à jour.');
+});
+
+loadSavedContent();
+</script>
+</body>
+</html>
